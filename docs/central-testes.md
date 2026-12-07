@@ -1,4 +1,3 @@
-[Semana 1 — Central simples.json](https://github.com/user-attachments/files/35992759/Semana.1.Central.simples.json)
 # Central de Solicitações — testes
 
 Workflow: Semana 1 — Central simples (n8n local)

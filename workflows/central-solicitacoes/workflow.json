@@ -1,5 +1,5 @@
 {
-  "name": "Semana 1 — Central simples.",
+  "name": "Central de Solicitações — v1",
   "nodes": [
     {
       "parameters": {
@@ -9,32 +9,32 @@
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2.2,
       "position": [
-        0,
-        0
+        -96,
+        -32
       ],
-      "id": "cb54e62d-7c47-434a-bd92-e9c2d99c3d14",
-      "name": "Receber",
-      "webhookId": "b9490851-a2ee-4efd-818c-a86466dc6def"
+      "id": "404cd121-10d7-47ba-8b90-bfd4d71a561a",
+      "name": "Webhook",
+      "webhookId": "941f517d-bb8c-44d6-8b41-3ce126034af6"
     },
     {
       "parameters": {
         "assignments": {
           "assignments": [
             {
-              "id": "dcfec4f3-6f7f-4a92-98c9-3ad66cc3c2d0",
+              "id": "d643162b-de4a-4ac2-9959-c453360bdc85",
               "name": "nome",
               "value": "={{ $json.query.nome }}",
               "type": "string"
             },
             {
-              "id": "375c6907-0e74-4b20-8b5a-a90e94e63a9b",
+              "id": "3173c3ac-1499-4d22-bebf-6c951545aee6",
               "name": "tipo",
               "value": "={{ $json.query.tipo }}",
               "type": "string"
             },
             {
-              "id": "5cc04115-b740-4a1c-87fb-c7990a1412a8",
-              "name": "=prioridade",
+              "id": "0ca66b65-4339-4c2b-b607-62ca0d148ac5",
+              "name": "prioridade",
               "value": "={{ $json.query.prioridade }}",
               "type": "string"
             }
@@ -45,35 +45,11 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        224,
-        0
+        128,
+        -32
       ],
-      "id": "26c66bac-f582-4901-acd1-3320247dbfaa",
-      "name": "Extrair dados"
-    },
-    {
-      "parameters": {
-        "assignments": {
-          "assignments": [
-            {
-              "id": "190b4d87-5c43-4a40-b38d-d85eda80a3e9",
-              "name": "status",
-              "value": "recebido",
-              "type": "string"
-            }
-          ]
-        },
-        "includeOtherFields": true,
-        "options": {}
-      },
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.5,
-      "position": [
-        448,
-        0
-      ],
-      "id": "a3334c89-714d-41e6-b335-c940ba996368",
-      "name": "Criar status"
+      "id": "77049e28-141e-4b1a-a592-8c55b2ed6808",
+      "name": "Normalizar entrada"
     },
     {
       "parameters": {
@@ -86,13 +62,13 @@
           },
           "conditions": [
             {
-              "id": "0a3d99be-d336-4cce-9760-d6d0cdb09890",
-              "leftValue": "={{ $json.prioridade }}",
-              "rightValue": "alta",
+              "id": "1937d173-cb9b-46d1-be83-b4a6bf726c56",
+              "leftValue": "={{ $json.nome }}",
+              "rightValue": "={{ $json.nome }}",
               "operator": {
                 "type": "string",
-                "operation": "equals",
-                "name": "filter.operator.equals"
+                "operation": "notEmpty",
+                "singleValue": true
               }
             }
           ],
@@ -103,20 +79,20 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.4,
       "position": [
-        1184,
-        48
+        352,
+        -32
       ],
-      "id": "a0c3bead-0644-4723-8c8b-afea4f1a99fc",
-      "name": "É urgente?"
+      "id": "47bd071a-ff76-45e3-9ab7-986355436760",
+      "name": "Nome preenchido?"
     },
     {
       "parameters": {
         "assignments": {
           "assignments": [
             {
-              "id": "8762ce63-2843-40a2-9196-965bd05c19b0",
+              "id": "c707b264-7d40-490b-809b-74e82ca412f3",
               "name": "status",
-              "value": "urgente — avisar gestor",
+              "value": "erro: nome obrigatório",
               "type": "string"
             }
           ]
@@ -127,35 +103,11 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        1392,
-        -80
+        560,
+        256
       ],
-      "id": "308f5222-ae66-43d9-8317-128df82332e8",
-      "name": "Urgente — avisar gestor"
-    },
-    {
-      "parameters": {
-        "assignments": {
-          "assignments": [
-            {
-              "id": "2499946d-6931-41c8-8ebb-44fd0d1b34cf",
-              "name": "status",
-              "value": "fila normal",
-              "type": "string"
-            }
-          ]
-        },
-        "includeOtherFields": true,
-        "options": {}
-      },
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.5,
-      "position": [
-        1392,
-        112
-      ],
-      "id": "62384546-4544-4efe-9bdf-c3aa9f04626e",
-      "name": "Fila normal"
+      "id": "a3d69cef-c17f-4951-a744-550b3de29437",
+      "name": "Recusar sem nome"
     },
     {
       "parameters": {
@@ -177,13 +129,11 @@
                       "type": "string",
                       "operation": "equals"
                     },
-                    "id": "1e0bcb39-ac83-4173-8aa2-afdc5dc0b655"
+                    "id": "812d2117-cc34-43cb-a0e8-9b5bdc20ec4b"
                   }
                 ],
                 "combinator": "and"
-              },
-              "renameOutput": true,
-              "outputKey": "ferias"
+              }
             },
             {
               "conditions": {
@@ -195,7 +145,7 @@
                 },
                 "conditions": [
                   {
-                    "id": "1ea60e3b-77a3-48ae-8ff2-3181abe7ced8",
+                    "id": "b135cfb4-f53b-4ad4-b224-bb0496dca261",
                     "leftValue": "={{ $json.tipo }}",
                     "rightValue": "atestado",
                     "operator": {
@@ -206,9 +156,7 @@
                   }
                 ],
                 "combinator": "and"
-              },
-              "renameOutput": true,
-              "outputKey": "atestado"
+              }
             }
           ]
         },
@@ -219,44 +167,86 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.5,
       "position": [
-        624,
-        0
+        576,
+        -112
       ],
-      "id": "e21ef01f-cde3-4a7c-8531-f448d9b6a834",
-      "name": "Switch"
+      "id": "8351e58e-d792-4193-b56d-b5518f0ead7c",
+      "name": "Classificar por tipo"
     },
     {
       "parameters": {
         "assignments": {
           "assignments": [
             {
-              "id": "b1172d29-a748-4095-866b-4049ec743464",
+              "id": "e2c9a7f1-3d52-4e14-80d0-8dd0ccf4f897",
+              "name": "setor_responsavel",
+              "value": "Departamento Pessoal",
+              "type": "string"
+            },
+            {
+              "id": "2ab56fcb-38c8-4417-be0a-a872047b5fe0",
+              "name": "status",
+              "value": "registrado",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        816,
+        -256
+      ],
+      "id": "8debb5cf-ce78-49e8-b4ca-d54a965f7c4b",
+      "name": "Registrar ferias - DP"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9bb888c7-d57f-4286-90c5-7c26cd77a638",
+              "name": "setor_responsavel",
+              "value": "Departamento Pessoal",
+              "type": "string"
+            },
+            {
+              "id": "e72c74bc-4286-4142-9ed6-1fb742ca155b",
+              "name": "status",
+              "value": "registrado",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        816,
+        -96
+      ],
+      "id": "88e79897-cc0f-4949-897e-6cf6597e6434",
+      "name": "Registrar atestado - DP"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2126f653-b00d-4738-8dcf-76145405bb2f",
               "name": "setor_responsavel",
               "value": "Triagem manual",
               "type": "string"
-            }
-          ]
-        },
-        "includeOtherFields": true,
-        "options": {}
-      },
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.5,
-      "position": [
-        864,
-        192
-      ],
-      "id": "2067d014-9e69-4ff4-8595-4e3315d2384f",
-      "name": "Setor Triagem manual"
-    },
-    {
-      "parameters": {
-        "assignments": {
-          "assignments": [
+            },
             {
-              "id": "8c5b61e6-ae2f-478b-bca9-6bf44abd1908",
-              "name": "setor_responsavel",
-              "value": "Departamento Pessoal",
+              "id": "cdc26956-ed6e-4dd1-9313-787345915cc4",
+              "name": "status",
+              "value": "registrado",
               "type": "string"
             }
           ]
@@ -267,142 +257,74 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        848,
-        0
+        816,
+        64
       ],
-      "id": "539c9bd6-b980-4eba-ac23-e3f6c5c272a6",
-      "name": "Setor DP (atestado)"
-    },
-    {
-      "parameters": {
-        "assignments": {
-          "assignments": [
-            {
-              "id": "c63c769f-0789-4d64-85b0-4abf1de0dcbb",
-              "name": "setor_responsavel",
-              "value": "Departamento Pessoal",
-              "type": "string"
-            }
-          ]
-        },
-        "includeOtherFields": true,
-        "options": {}
-      },
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.5,
-      "position": [
-        848,
-        -160
-      ],
-      "id": "ffb53bc6-126f-42f6-946a-2f2bffa35755",
-      "name": "Setor DP (férias)"
+      "id": "eded1de0-21d7-4227-ac5b-54662a2d8900",
+      "name": "Registrar - Triagem manual"
     }
   ],
   "pinData": {},
   "connections": {
-    "Receber": {
+    "Webhook": {
       "main": [
         [
           {
-            "node": "Extrair dados",
+            "node": "Normalizar entrada",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Extrair dados": {
+    "Normalizar entrada": {
       "main": [
         [
           {
-            "node": "Criar status",
+            "node": "Nome preenchido?",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Criar status": {
+    "Nome preenchido?": {
       "main": [
         [
           {
-            "node": "Switch",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "É urgente?": {
-      "main": [
-        [
-          {
-            "node": "Urgente — avisar gestor",
+            "node": "Classificar por tipo",
             "type": "main",
             "index": 0
           }
         ],
         [
           {
-            "node": "Fila normal",
+            "node": "Recusar sem nome",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Switch": {
+    "Classificar por tipo": {
       "main": [
         [
           {
-            "node": "Setor DP (férias)",
+            "node": "Registrar ferias - DP",
             "type": "main",
             "index": 0
           }
         ],
         [
           {
-            "node": "Setor DP (atestado)",
+            "node": "Registrar atestado - DP",
             "type": "main",
             "index": 0
           }
         ],
         [
           {
-            "node": "Setor Triagem manual",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Setor Triagem manual": {
-      "main": [
-        [
-          {
-            "node": "É urgente?",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Setor DP (atestado)": {
-      "main": [
-        [
-          {
-            "node": "É urgente?",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Setor DP (férias)": {
-      "main": [
-        [
-          {
-            "node": "É urgente?",
+            "node": "Registrar - Triagem manual",
             "type": "main",
             "index": 0
           }
@@ -415,11 +337,11 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "0ffac41f-c520-401c-b1fa-edec4518a77d",
+  "versionId": "8a00bd1d-2ecb-4db3-b265-dfc5517b55e2",
   "meta": {
     "instanceId": "87e103764c8cc97ebdf81d6cd59c41341acae540ed5fea8862039ea79ed41a1a"
   },
   "nodeGroups": [],
-  "id": "WHHo7Q6EA0zETmYg",
+  "id": "yjCsG9laSR5W6vj1",
   "tags": []
 }

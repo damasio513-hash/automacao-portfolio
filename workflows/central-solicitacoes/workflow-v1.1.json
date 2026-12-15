@@ -1,0 +1,442 @@
+{
+  "name": "Central de Solicitações v1.1.",
+  "nodes": [
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "1937d173-cb9b-46d1-be83-b4a6bf726c56",
+              "leftValue": "={{ $json.nome }}",
+              "rightValue": "={{ $json.nome }}",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        352,
+        -32
+      ],
+      "id": "798ee459-2d63-41b1-a89a-dc67428a04e9",
+      "name": "Nome preenchido?"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c707b264-7d40-490b-809b-74e82ca412f3",
+              "name": "status",
+              "value": "erro: nome obrigatório",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        560,
+        256
+      ],
+      "id": "4b7c0878-d42c-40ff-9430-a26a5816f17b",
+      "name": "Recusar sem nome"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.tipo }}",
+                    "rightValue": "ferias",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "812d2117-cc34-43cb-a0e8-9b5bdc20ec4b"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "b135cfb4-f53b-4ad4-b224-bb0496dca261",
+                    "leftValue": "={{ $json.tipo }}",
+                    "rightValue": "atestado",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        1024,
+        -112
+      ],
+      "id": "b2b66040-6d01-40ac-9fea-601b7ccbf6d4",
+      "name": "Classificar por tipo"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e2c9a7f1-3d52-4e14-80d0-8dd0ccf4f897",
+              "name": "setor_responsavel",
+              "value": "Departamento Pessoal",
+              "type": "string"
+            },
+            {
+              "id": "2ab56fcb-38c8-4417-be0a-a872047b5fe0",
+              "name": "status",
+              "value": "registrado",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1264,
+        -256
+      ],
+      "id": "b3669e18-d83a-4396-a7ee-d91e584706fa",
+      "name": "Registrar ferias - DP"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9bb888c7-d57f-4286-90c5-7c26cd77a638",
+              "name": "setor_responsavel",
+              "value": "Departamento Pessoal",
+              "type": "string"
+            },
+            {
+              "id": "e72c74bc-4286-4142-9ed6-1fb742ca155b",
+              "name": "status",
+              "value": "registrado",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1264,
+        -96
+      ],
+      "id": "8a39d333-8719-4058-aad0-968dd588df80",
+      "name": "Registrar atestado - DP"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2126f653-b00d-4738-8dcf-76145405bb2f",
+              "name": "setor_responsavel",
+              "value": "Triagem manual",
+              "type": "string"
+            },
+            {
+              "id": "cdc26956-ed6e-4dd1-9313-787345915cc4",
+              "name": "status",
+              "value": "registrado",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1264,
+        64
+      ],
+      "id": "10dc4356-0a5b-4b81-bb0a-0e648915a5ea",
+      "name": "Registrar - Triagem manual"
+    },
+    {
+      "parameters": {
+        "url": "=https://viacep.com.br/ws/{{ $json.cep }}/json/",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        576,
+        -48
+      ],
+      "id": "5f198574-b624-4bb7-8661-50e6d2727d7a",
+      "name": "Consultar ViaCEP"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "29a6e6c3-c81b-4496-bab9-2e8a5074d2c8",
+              "name": "nome",
+              "value": "={{ $('Normalizar entrada').first().json.nome }}",
+              "type": "string"
+            },
+            {
+              "id": "e199bb08-ff9f-41e7-9291-c4db2711f09b",
+              "name": "tipo",
+              "value": "={{ $('Normalizar entrada').first().json.tipo }}",
+              "type": "string"
+            },
+            {
+              "id": "e0aa56f1-64fd-4bef-aa59-ec7f86f60ccd",
+              "name": "prioridade",
+              "value": "={{ $('Normalizar entrada').first().json.prioridade }}",
+              "type": "string"
+            },
+            {
+              "id": "feaf69a2-a264-41ca-ad31-4dbebf038158",
+              "name": "cep",
+              "value": "={{ $('Normalizar entrada').first().json.cep }}",
+              "type": "string"
+            },
+            {
+              "id": "92df0235-6e2a-405e-a9c1-ac20d8fe54b7",
+              "name": "cidade",
+              "value": "={{ $json.localidade }}",
+              "type": "string"
+            },
+            {
+              "id": "26115617-88d5-4aa2-8acc-cae7a2e9e0a5",
+              "name": "uf",
+              "value": "={{ $json.uf }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        800,
+        -48
+      ],
+      "id": "c209c521-adce-40f4-a356-c1d061ce36f1",
+      "name": "Enriquecer solicitação"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d643162b-de4a-4ac2-9959-c453360bdc85",
+              "name": "nome",
+              "value": "={{ $json.query.nome }}",
+              "type": "string"
+            },
+            {
+              "id": "3173c3ac-1499-4d22-bebf-6c951545aee6",
+              "name": "tipo",
+              "value": "={{ $json.query.tipo }}",
+              "type": "string"
+            },
+            {
+              "id": "0ca66b65-4339-4c2b-b607-62ca0d148ac5",
+              "name": "prioridade",
+              "value": "={{ $json.query.prioridade }}",
+              "type": "string"
+            },
+            {
+              "id": "05f3e95a-42e3-416d-ad42-4d9e2642ba39",
+              "name": "cep",
+              "value": "={{ $json.query.cep }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        128,
+        -32
+      ],
+      "id": "e6c7bf39-2394-4078-aab4-0617e3a2f6b7",
+      "name": "Normalizar entrada"
+    },
+    {
+      "parameters": {
+        "path": "solicitacao-v11",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        -96,
+        -32
+      ],
+      "id": "b2ded855-ee4d-4011-b523-c0d97ceb7ae2",
+      "name": "webhook",
+      "webhookId": "478cbf9c-1327-412d-815f-a0b4dbfcc067"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Nome preenchido?": {
+      "main": [
+        [
+          {
+            "node": "Consultar ViaCEP",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Recusar sem nome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Classificar por tipo": {
+      "main": [
+        [
+          {
+            "node": "Registrar ferias - DP",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar atestado - DP",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar - Triagem manual",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consultar ViaCEP": {
+      "main": [
+        [
+          {
+            "node": "Enriquecer solicitação",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enriquecer solicitação": {
+      "main": [
+        [
+          {
+            "node": "Classificar por tipo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalizar entrada": {
+      "main": [
+        [
+          {
+            "node": "Nome preenchido?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "webhook": {
+      "main": [
+        [
+          {
+            "node": "Normalizar entrada",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "1fd4dd1e-d4a4-4895-baec-5337b959e366",
+  "meta": {
+    "instanceId": "87e103764c8cc97ebdf81d6cd59c41341acae540ed5fea8862039ea79ed41a1a"
+  },
+  "nodeGroups": [],
+  "id": "bAKZEmp5RrJj9JmJ",
+  "tags": []
+}

@@ -51,3 +51,14 @@ Testes executados de verdade no n8n na v1 (09/12/2026), conferidos por print da 
 - Erro de campo/expressão no n8n costuma ser silencioso: o nó roda verde com saída `null`/`undefined`. A conferência é na saída e no preview da expressão, não na cor do nó (documentado em `docs/erros-comuns.md`).
 - Toda classificação precisa de uma saída de fallback, senão o caso imprevisto some sem deixar rastro.
 - Validar antes de classificar: sem a checagem de nome, solicitação incompleta entraria no fluxo como se estivesse tudo certo.
+
+### v1.1, consulta ao ViaCEP
+A solicitação ganhou o campo `cep`. Depois da validação do nome, o workflow consulta a API pública ViaCEP (`GET https://viacep.com.br/ws/{cep}/json/`) e enriquece a saída com `cidade` e `uf` antes da classificação por tipo. O JSON desta versão está em `workflow-v1.1.json` e o fluxo em `../../screenshots/fluxo-central-v1-1.png`.
+
+| Teste | Entrada | Resultado |
+|---|---|---|
+| Válido | nome=Guilherme, tipo=ferias, prioridade=alta, cep=20040030 | Registrar ferias - DP, cidade Rio de Janeiro, uf RJ, status registrado |
+| CEP que não existe | nome=Guilherme, tipo=ferias, prioridade=alta, cep=99999999 | Registrar ferias - DP, cidade null, uf null, status registrado |
+| Sem nome | tipo=ferias, cep=20040030 | erro: nome obrigatório, ViaCEP não chamado |
+
+Limitação honesta: CEP inexistente ainda não tem tratamento. O ViaCEP responde `{"erro": "true"}` dentro de um HTTP 200, e a saída sai com cidade e uf null, mesmo assim registrada. Tratar esse caso é o próximo passo.

@@ -62,3 +62,17 @@ A solicitação ganhou o campo `cep`. Depois da validação do nome, o workflow 
 | Sem nome | tipo=ferias, cep=20040030 | erro: nome obrigatório, ViaCEP não chamado |
 
 Limitação honesta: CEP inexistente ainda não tem tratamento. O ViaCEP responde `{"erro": "true"}` dentro de um HTTP 200, e a saída sai com cidade e uf null, mesmo assim registrada. Tratar esse caso é o próximo passo.
+
+## v1.2: CEP inexistente é recusado
+
+Na v1.1, um CEP que não existe era registrado com cidade e uf vazios, limitação documentada na época. A causa: o ViaCEP responde HTTP 200 mesmo quando não encontra o CEP, devolvendo `{"erro": "true"}` no corpo da resposta.
+
+Na v1.2, um IF `CEP encontrado?` entre a consulta ao ViaCEP e o enriquecimento verifica se o campo `erro` veio vazio. Se veio preenchido, a solicitação é recusada com `status: erro: cep não encontrado`, sem registrar dado incompleto.
+
+Testes realizados, conferidos no output de cada nó:
+
+1. Solicitação válida com CEP 20040030: registrada para o Departamento Pessoal, com cidade Rio de Janeiro e uf RJ.
+2. CEP 99999999, que não existe: recusada com `erro: cep não encontrado`, sem registro.
+3. Solicitação sem nome: recusada com `erro: nome obrigatório`, sem chamar o ViaCEP.
+
+Arquivos: `workflow-v1.2.json` e `screenshots/fluxo-central-v1-2.png`.
